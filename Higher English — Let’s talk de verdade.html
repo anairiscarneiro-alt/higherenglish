@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Higher English — Let’s talk de verdade.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E10600;--red2:#9B000E;--cream:#F2F1EB;--ink:#121212;--bg:var(--cream);--fg:var(--ink);--muted:#4a4640;--line:rgba(11,11,11,.18);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--sans:"Inter Tight","Neue Haas Grotesk Display Pro","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--fg:var(--cream);--muted:#b9b3a8;--line:rgba(246,242,235,.2);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121110;--fg:var(--cream);--muted:#b9b3a8;--line:rgba(246,242,235,.2);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1;margin:0}
+h2{font-size:clamp(2.4rem,6vw,4.5rem)}
+p{max-width:62ch}
+.check{display:inline-grid;grid-template-columns:repeat(3,14px);grid-auto-rows:14px}
+.check i{background:var(--red)}.check i:nth-child(2),.check i:nth-child(4){background:transparent}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.logo{font-weight:800;letter-spacing:-.05em;color:var(--red);line-height:.85;font-size:1.35rem;text-decoration:none}
+nav{display:flex;gap:1.5rem}nav a{text-decoration:none;font-size:.95rem}nav a:hover{color:var(--red)}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;letter-spacing:-.02em;padding:.85rem 1.4rem;border-radius:999px;border:2px solid var(--red)}
+.btn:hover{background:transparent;color:var(--red)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn.ghost:hover{color:var(--red);border-color:var(--red)}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:end;padding:clamp(2rem,6vw,4.5rem) 0 clamp(3rem,7vw,5.5rem)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(3.6rem,12.5vw,9.5rem);color:var(--red);letter-spacing:-.05em;line-height:.88}
+.tag{font-family:var(--mono);font-size:clamp(1.15rem,2.6vw,1.7rem);margin:1.5rem 0 1.25rem}
+.tag::after{content:"";display:inline-block;width:2px;height:1.1em;background:currentColor;margin-left:4px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tag::after{animation:none}}
+.hero p.lead{font-size:1.2rem;color:var(--muted)}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem}
+.board{background:var(--red);color:#fff;padding:1.75rem;position:relative;border-radius:14px;overflow:hidden}
+.board .brand{font-weight:800;letter-spacing:-.05em;font-size:1.3rem;margin-bottom:1.5rem}
+.board ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.board li{font-family:var(--mono);font-size:clamp(1.1rem,2.4vw,1.5rem);background:rgba(0,0,0,.35);padding:.5rem .8rem;letter-spacing:.12em;text-transform:uppercase}
+.board li::before{content:"›";margin-right:.7rem;opacity:.6}
+.board .check{position:absolute;top:0;right:0}.board .check i{background:var(--cream)}.board .check i:nth-child(2),.board .check i:nth-child(4){background:transparent}
+.board small{display:block;margin-top:1.5rem;font-size:1.15rem;line-height:1.2}
+section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(1.5rem,5vw,4rem)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split p{font-size:1.2rem;margin:0 0 1rem}
+.dark{background:var(--ink);color:var(--cream);border-top:0}
+.dark p{color:#d7d1c6}
+.motto{color:var(--red)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,2.5rem);margin-top:3rem}
+@media(max-width:860px){.levels{grid-template-columns:1fr}}
+.lvl{border-top:2px solid var(--cream);padding-top:1.25rem}
+.lvl h3{font-size:2rem;margin-bottom:.9rem;letter-spacing:-.04em}
+.dots{display:flex;gap:6px;margin-bottom:1.1rem}.dots b{width:12px;height:26px;border-radius:7px;background:#3a3836}.dots b.on{background:var(--red)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+.manual{background:var(--red);color:#fff;aspect-ratio:3/4;max-width:300px;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;border-radius:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);position:relative;overflow:hidden;justify-self:center;width:100%}
+.manual .big{position:absolute;top:-.1em;right:-.12em;font-size:9rem;font-weight:800;letter-spacing:-.08em;opacity:.18;line-height:1}
+.manual strong{font-size:1.9rem;line-height:.95;letter-spacing:-.04em;font-weight:800}.manual span{font-size:.95rem;margin-top:.4rem}
+.cert{border:1px solid var(--line);border-radius:14px;padding:clamp(1.25rem,3vw,2rem);margin-top:2rem;max-width:560px;background:var(--ink);color:var(--cream)}
+.cert .band{background:var(--red);color:#fff;font-weight:800;letter-spacing:.04em;text-align:center;padding:.4rem;margin:.75rem 0;text-transform:uppercase}
+.price{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,3vw,2rem);margin-top:2.5rem}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.card{border:2px solid var(--fg);display:flex;flex-direction:column}
+.card header{background:var(--red);color:#fff;padding:1rem 1.25rem;font-weight:800;font-size:1.6rem;letter-spacing:-.04em}
+.card .body{padding:1.5rem 1.25rem;flex:1}
+.card ul{margin:0;padding-left:1.1rem}.card li{margin-bottom:.5rem}
+.per{font-weight:800;font-size:3rem;letter-spacing:-.05em;line-height:1}.per small{font-size:1rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.month{padding:1rem 1.25rem;border-top:2px solid var(--fg);display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.month strong{font-size:1.5rem;letter-spacing:-.03em}
+.tiers{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(1.25rem,3vw,2.5rem);margin-top:3rem}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}.tier.imm{order:-1}}
+.tier{border:1px solid var(--line);border-radius:14px;padding:clamp(1.5rem,3vw,2.25rem);display:flex;flex-direction:column}
+.tier h3{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:1rem}
+.tier .pr{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;letter-spacing:-.06em;line-height:1;margin:1.25rem 0 .5rem}
+.tier .pr small{font-size:1rem;font-weight:400;letter-spacing:0}
+.tier ul{list-style:none;padding:0;margin:1.5rem 0 2rem;display:grid;gap:.55rem;flex:1}
+.tier li{padding-left:1.4rem;position:relative}
+.tier li::before{content:"";position:absolute;left:0;top:.5em;width:.6rem;height:.6rem;background:var(--red)}
+.tier.imm{background:var(--red);color:#fff;border-color:transparent;box-shadow:0 22px 44px -22px rgba(155,0,14,.6)}
+.tier.imm li::before{background:var(--cream)}
+.tier.imm .btn{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.tier.imm .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.flag{align-self:flex-start;background:rgba(18,18,18,.55);color:var(--cream);padding:.3rem .8rem;margin-bottom:1rem;border-radius:999px}
+.list2{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(1.5rem,5vw,4rem)}
+@media(max-width:760px){.list2{grid-template-columns:1fr}}
+.list2 li{padding:1rem 0 1rem 1.6rem;border-top:1px solid var(--line);position:relative}
+.list2 li::before{content:"";position:absolute;left:0;top:1.45rem;width:.7rem;height:.7rem;background:var(--red)}
+.dark .list2 li{border-color:rgba(242,241,235,.2)}
+.final{background:var(--red);color:#fff;border-top:0}
+.final h2{font-size:clamp(2.8rem,9vw,7rem);letter-spacing:-.06em}
+.final .btn{background:var(--ink);border-color:var(--ink);margin-top:2rem}.final .btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+footer{padding:2rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--ink);color:var(--cream)}
+footer .logo{color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#top">higher<br>english</a>
+  <nav><a href="#metodologia">Metodologia</a><a href="#cursos">Para quem é</a><a href="#plano">Plano de estudos</a><a class="btn" href="#modalidades">Ver planos</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>higher english</h1>
+    <p class="tag">Let’s talk de verdade.</p>
+    <p class="lead">Inglês para a vida real. Aulas particulares e ao vivo, com metodologia que ensina você a falar sem medo, sem complicação e sem enrolação.</p>
+    <div class="cta"><a class="btn" href="#modalidades">Quero começar</a><a class="btn ghost" href="#metodologia">Como funciona</a></div>
+  </div>
+  <aside class="board" aria-label="Inglês para trabalho, viagem, estudo e vida">
+    <span class="check" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <div class="brand">higher english</div>
+    <ul><li>English</li><li>Work</li><li>Travel</li><li>Study</li><li>Life</li></ul>
+    <small>Let’s talk<br>de verdade.</small>
+  </aside>
+</div>
+</main>
+</div>
+
+<section id="sobre"><div class="wrap split">
+  <h2>O que é a Higher?</h2>
+  <div>
+    <p>A Higher English surgiu da necessidade de multiplicar uma metodologia que já provou ser eficaz em ensinar alunos a falarem inglês sem medo.</p>
+    <p>Decidida a tornar o aprendizado mais acessível, direto e eficiente, decidi compartilhar minha metodologia e abrir espaço para outros professores. Assim, cada vez mais alunos podem aprender inglês com aulas de qualidade e um valor justo, sem complicação e sem enrolação.</p>
+  </div>
+</div></section>
+
+<section id="metodologia" class="dark"><div class="wrap split">
+  <h2>Metodologia</h2>
+  <div>
+    <p class="motto" style="font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1">Practice makes perfect.<br><span style="color:var(--cream);font-size:1rem;font-weight:400;letter-spacing:0">Esse é o nosso lema.</span></p>
+    <p>Nossa metodologia é baseada no conceito neurocientífico da aprendizagem implícita, que é o mesmo processo utilizado para aprender nossa língua materna.</p>
+    <p>Sendo assim, trabalhamos gramática, vocabulário e comunicação de forma correlacionada e simultânea.</p>
+  </div>
+</div></section>
+
+<section id="cursos" class="dark" style="padding-top:0"><div class="wrap" style="border-top:1px solid rgba(246,242,235,.2);padding-top:clamp(3rem,8vw,6rem)">
+  <h2>Para quem é o curso</h2>
+  <div class="levels">
+    <div class="lvl"><div class="dots" aria-hidden="true"><b class="on"></b><b></b><b></b></div><h3>Iniciantes</h3><p>Aprenda as bases do idioma de forma prática e eficiente. Comece do zero com confiança, desenvolvendo vocabulário, pronúncia e estruturas essenciais para comunicação básica.</p></div>
+    <div class="lvl"><div class="dots" aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></div><h3>Intermediários</h3><p>Destrave sua conversação e vença o temido platô intermediário. Transforme o conhecimento que você já tem em fluência prática e ganhe confiança ao falar em situações do dia a dia.</p></div>
+    <div class="lvl"><div class="dots" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></div><h3>Avançados</h3><p>Alcance a maestria no idioma e amplie suas possibilidades. Aprimore todas as habilidades — conversação, escrita e compreensão — e aprenda a usar o inglês para negócios, estudos ou viagens internacionais.</p></div>
+  </div>
+</div></section>
+
+<section id="plano"><div class="wrap plan">
+  <div>
+    <h2>Plano de estudos</h2>
+    <p style="font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin:1.5rem 0 .5rem">Aulas planejadas e niveladas</p>
+    <p>O curso é estruturado para garantir a progressão contínua do aluno, evitando conteúdos isolados ou aleatórios. Cada nível desenvolve as habilidades de forma gradual e integrada: compreensão auditiva, conversação, leitura e escrita.</p>
+    <p>As aulas seguem uma sequência lógica, consolidando o aprendizado anterior e preparando você para desafios mais complexos, com uma evolução natural e eficaz no idioma.</p>
+  </div>
+  <div class="manual" role="img" aria-label="Capa do Manual do Aluno, Student’s handbook"><span class="big" aria-hidden="true">h</span><strong>MANUAL<br>DO ALUNO</strong><span class="mono">Student’s handbook</span></div>
+</div></section>
+
+<section id="certificados"><div class="wrap">
+  <h2>Testes e certificados<br>a cada nível</h2>
+  <p style="margin-top:1.5rem;font-size:1.2rem">Métricas de aprendizado: você terá seu nível medido e certificado a cada nível do curso.</p>
+  <div class="cert" role="img" aria-label="Exemplo de certificado, nível A2">
+    <div class="logo" style="color:var(--red)">higher<br>english</div>
+    <div class="band">Certificate of achievement</div>
+    <div class="mono" style="text-align:center">A2 level</div>
+    <p class="mono" style="margin:1rem auto 0;text-align:center;color:#d7d1c6">Conclusão do curso com competência em compreensão, fala, leitura e escrita, de acordo com os padrões internacionais de proficiência.</p>
+  </div>
+</div></section>
+
+<section id="modalidades"><div class="wrap">
+  <h2>Planos e modalidades</h2>
+  <p style="margin-top:1.25rem;font-size:1.2rem">Aulas online e ao vivo, para adultos que querem falar inglês na vida real. Avaliação de nível gratuita e sem taxa de matrícula.</p>
+  <div class="tiers">
+    <article class="tier">
+      <h3>Higher Groups</h3>
+      <p>Aprenda inglês em um ambiente colaborativo, com turmas reduzidas que garantem espaço para participação e conversação.</p>
+      <ul><li>2 aulas semanais de 60 minutos</li><li>Microturmas de 3 a 4 alunos</li><li>Aulas online e ao vivo</li><li>Turmas organizadas por nível de proficiência</li><li>Material didático digital incluso</li><li>Plano de estudos estruturado</li><li>Acompanhamento da evolução</li><li>Avaliação de nível gratuita</li><li>Sem taxa de matrícula</li></ul>
+      <a class="btn ghost" data-wa="Oi! Quero falar com um consultor sobre o Higher Groups." href="#modalidades">Falar com consultor</a>
+    </article>
+    <article class="tier imm">
+      <span class="flag mono">Principal diferencial</span>
+      <h3>Higher Immersion</h3>
+      <p>Transforme o inglês em parte da sua rotina com aulas particulares diárias, acompanhamento personalizado e contato constante com o idioma.</p>
+      <ul><li>5 aulas semanais de 30 minutos, de segunda a sexta-feira</li><li>Aulas 100% particulares, online e ao vivo</li><li>Horário fixo reservado exclusivamente para você</li><li>Ensino personalizado de acordo com seu nível e objetivos</li><li>Material didático digital incluso</li><li>Plano de estudos individualizado</li><li>Acompanhamento da evolução</li><li>Avaliação de nível gratuita</li><li>Sem taxa de matrícula</li></ul>
+      <a class="btn" data-wa="Oi! Quero agendar minha aula diagnóstica do Higher Immersion." href="#modalidades">Agendar aula diagnóstica</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2>Condições comerciais</h2>
+  <ul class="list2">
+    <li>Programa semestral com pagamento mensal</li><li>Pagamento via PIX ou cartão de crédito recorrente</li><li>Mensalidade fixa durante a vigência do contrato</li><li>Material didático incluso em ambas as modalidades</li><li>Aulas conforme calendário acadêmico da Higher</li><li>Até duas reposições mensais para aulas particulares, com aviso de 12 horas de antecedência e disponibilidade de horário</li><li>A abertura de microturmas depende da formação de grupos com alunos do mesmo nível</li><li>Condições contratuais completas apresentadas antes da matrícula</li>
+  </ul>
+</div></section>
+
+<section id="diferenciais"><div class="wrap">
+  <h2>Diferenciais da Higher English</h2>
+  <ul class="list2">
+    <li>Metodologia comunicativa</li><li>Inglês aplicado a situações reais</li><li>Foco em conversação desde as primeiras aulas</li><li>Gramática e vocabulário ensinados em contexto</li><li>Progressão estruturada por níveis</li><li>Professores qualificados</li><li>Ensino voltado ao público adulto</li><li>Inglês para trabalho, viagens, estudos e vida cotidiana</li>
+  </ul>
+</div></section>
+<script>
+// Troque pelo número real, com DDI e DDD (ex.: 5521999999999)
+const WA_NUMBER="5500000000000";
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+</script>
+
+<section class="final"><div class="wrap">
+  <h2>Go higher.</h2>
+  <p style="font-size:1.3rem;margin-top:1.25rem">Escolha sua modalidade e comece a falar inglês de verdade.</p>
+  <a class="btn" data-wa="Oi! Quero começar a falar inglês de verdade com a Higher." href="#modalidades">Falar no WhatsApp</a>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;width:100%">
+  <a class="logo" href="#top">higher<br>english</a>
+  <span class="mono" style="align-self:end">higherenglish.com.br · Let’s talk de verdade.</span>
+</div></footer>
+</body>
+</html>
